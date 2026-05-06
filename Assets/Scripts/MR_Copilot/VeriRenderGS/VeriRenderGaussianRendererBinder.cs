@@ -47,7 +47,7 @@ public class VeriRenderGaussianRendererBinder : MonoBehaviour
         renderer.m_OpacityScale = defaultOpacityScale;
         renderer.m_SHOnly = false;
         renderer.m_RenderMode = GaussianSplatRenderer.RenderMode.Splats;
-        AlignRenderer(renderer, proxy, unityAsset);
+        AlignRenderer(renderer, proxy, unityAsset, categoryAsset);
         renderer.EnsureMaterials();
         renderer.EnsureSorterAndRegister();
 
@@ -114,7 +114,13 @@ public class VeriRenderGaussianRendererBinder : MonoBehaviour
             return;
         }
 
-        AlignRenderer(renderer, proxy, renderer.m_Asset);
+        VeriRenderGSCategoryAsset categoryAsset;
+        if (categoryAssetLibrary == null || !categoryAssetLibrary.TryFind(category, out categoryAsset))
+        {
+            categoryAsset = null;
+        }
+
+        AlignRenderer(renderer, proxy, renderer.m_Asset, categoryAsset);
         lastRendererState = "transform_synced:" + proxy.object_id;
     }
 
@@ -166,7 +172,7 @@ public class VeriRenderGaussianRendererBinder : MonoBehaviour
         return renderer;
     }
 
-    private void AlignRenderer(GaussianSplatRenderer renderer, VeriRenderProxyObject proxy, GaussianSplatAsset asset)
+    private void AlignRenderer(GaussianSplatRenderer renderer, VeriRenderProxyObject proxy, GaussianSplatAsset asset, VeriRenderGSCategoryAsset categoryAsset)
     {
         proxy.RefreshBounds();
         Vector3 assetSize = asset.boundsMax - asset.boundsMin;
@@ -180,6 +186,13 @@ public class VeriRenderGaussianRendererBinder : MonoBehaviour
         renderer.transform.rotation = proxy.transform.rotation;
         renderer.transform.localScale = scale;
         renderer.transform.position = proxy.visual_bounds_center - renderer.transform.rotation * Vector3.Scale(assetCenter, scale);
+
+        if (categoryAsset != null && categoryAsset.use_gaussian_transform_override)
+        {
+            renderer.transform.rotation = proxy.transform.rotation * Quaternion.Euler(categoryAsset.gaussian_rotation_euler_offset);
+            renderer.transform.localScale = categoryAsset.gaussian_scale_override;
+            renderer.transform.position = proxy.transform.TransformPoint(categoryAsset.gaussian_position_offset);
+        }
     }
 
     private float SafeScale(float target, float source)
