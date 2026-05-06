@@ -1,0 +1,16 @@
+using UnityEngine;
+public class MoveCubeToLeft : Widgets
+{
+    public GameObject cube;
+    public float moveDistance = 1f;
+    void Start()
+    {
+        summary = "This script moves the cube to the left.";
+        cube = GameObject.Find("Cube");
+        MoveToLeft();
+    }
+    void MoveToLeft()
+    {
+        cube.transform.position = cube.transform.position + new Vector3(-moveDistance, 0, 0);
+    }
+}

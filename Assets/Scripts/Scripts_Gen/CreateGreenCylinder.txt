@@ -1,0 +1,18 @@
+using UnityEngine;
+public class CreateGreenCylinder : Widgets
+{
+    public GameObject cylinder;
+    public Material greenMaterial;
+    void Start()
+    {
+        summary = "This script creates a green cylinder in the scene.";
+        // Create a cylinder
+        cylinder = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        cylinder.name = "GreenCylinder";
+        // Create a green material
+        greenMaterial = new Material(Shader.Find("Standard"));
+        greenMaterial.color = Color.green;
+        // Apply the green material to the cylinder
+        cylinder.GetComponent<Renderer>().material = greenMaterial;
+    }
+}

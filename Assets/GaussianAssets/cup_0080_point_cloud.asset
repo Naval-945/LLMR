@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33b71fae31e6c7d438e8566dc713e666, type: 3}
+  m_Name: cup_0080_point_cloud
+  m_EditorClassIdentifier: 
+  m_FormatVersion: 20231020
+  m_SplatCount: 19509
+  m_BoundsMin: {x: -0.42321047, y: -0.46103367, z: -0.5531178}
+  m_BoundsMax: {x: 0.41348645, y: 0.5244373, z: 1.2120034}
+  m_DataHash:
+    serializedVersion: 2
+    Hash: eddf6c24d9c49caf6dd387f3e259287e
+  m_PosFormat: 2
+  m_ScaleFormat: 2
+  m_SHFormat: 3
+  m_ColorFormat: 2
+  m_PosData: {fileID: 4900000, guid: 71827f5e46211044a9a59527518fdbcb, type: 3}
+  m_ColorData: {fileID: 4900000, guid: ddb0334fe51ca3a408a9749053405759, type: 3}
+  m_OtherData: {fileID: 4900000, guid: aa4e935237c877541829878a4fdbde43, type: 3}
+  m_SHData: {fileID: 4900000, guid: 5dfeb9d7bd9efe9449630b4086ec6a91, type: 3}
+  m_ChunkData: {fileID: 4900000, guid: 3955b5deee0a5d34c98872e090f21db4, type: 3}
+  m_Cameras: []

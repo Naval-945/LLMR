@@ -1,0 +1,16 @@
+using UnityEngine;
+public class MakeCubeLarger : Widgets
+{
+    public GameObject cube;
+    public float scaleFactor = 1.5f;
+    void Start()
+    {
+        summary = "This script makes the cube larger.";
+        cube = GameObject.Find("Cube");
+        ScaleCube();
+    }
+    void ScaleCube()
+    {
+        cube.transform.localScale *= scaleFactor;
+    }
+}

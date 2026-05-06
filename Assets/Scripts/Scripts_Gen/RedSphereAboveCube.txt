@@ -1,0 +1,24 @@
+using UnityEngine;
+
+public class RedSphereAboveCube : MonoBehaviour
+{
+    public GameObject cube; // The cube object
+    public float distanceAboveCube = 2f; // The distance above the cube where the sphere will be placed
+
+    void Start()
+    {
+        string summary = "This script creates a red sphere above the cube.";
+        Debug.Log(summary);
+
+        // Create a sphere
+        GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+
+        // Set the sphere's color to red
+        Renderer sphereRenderer = sphere.GetComponent<Renderer>();
+        sphereRenderer.material.color = Color.red;
+
+        // Position the sphere above the cube
+        Vector3 spherePosition = cube.transform.position + new Vector3(0, distanceAboveCube, 0);
+        sphere.transform.position = spherePosition;
+    }
+}

@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class RedCubeCreator : MonoBehaviour
+{
+    public GameObject cube; // The cube that will be created
+    public Material redMaterial; // The red material that will be applied to the cube
+
+    void Start()
+    {
+        string summary = "This script creates a red cube in the scene.";
+
+        // Create a cube
+        cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+
+        // Create a red material
+        redMaterial = new Material(Shader.Find("Standard"));
+        redMaterial.color = Color.red;
+
+        // Apply the red material to the cube
+        cube.GetComponent<Renderer>().material = redMaterial;
+    }
+}

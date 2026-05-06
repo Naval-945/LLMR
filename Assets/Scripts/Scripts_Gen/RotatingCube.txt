@@ -1,0 +1,19 @@
+using UnityEngine;
+
+public class RotatingCube : Widgets
+{
+    public GameObject cube; // The cube to be rotated
+    public float rotationSpeed = 20f; // The speed of rotation
+
+    void Start()
+    {
+        summary = "This script creates a cube that rotates.";
+        cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.transform.position = new Vector3(0, 0, 0);
+    }
+
+    void Update()
+    {
+        cube.transform.Rotate(new Vector3(0, rotationSpeed * Time.deltaTime, 0));
+    }
+}

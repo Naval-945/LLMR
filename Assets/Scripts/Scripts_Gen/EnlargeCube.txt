@@ -1,0 +1,13 @@
+using UnityEngine;
+
+public class EnlargeCube : Widgets
+{
+    public GameObject cube; // The cube to be enlarged
+    public float scaleFactor = 2f; // The factor by which to enlarge the cube
+
+    void Start()
+    {
+        summary = "This script enlarges the cube by a specified scale factor.";
+        cube.transform.localScale *= scaleFactor;
+    }
+}

@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class BlueSphereCreator : MonoBehaviour
+{
+    public GameObject sphere; // The sphere that will be created
+    public Material blueMaterial; // The blue material that will be applied to the sphere
+
+    void Start()
+    {
+        string summary = "This script creates a blue sphere in the scene.";
+
+        // Create a sphere
+        sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+
+        // Create a blue material
+        blueMaterial = new Material(Shader.Find("Standard"));
+        blueMaterial.color = Color.blue;
+
+        // Apply the blue material to the sphere
+        sphere.GetComponent<Renderer>().material = blueMaterial;
+    }
+}

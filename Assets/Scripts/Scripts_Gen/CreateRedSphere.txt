@@ -1,0 +1,30 @@
+using UnityEngine;
+public class CreateRedSphere : Widgets
+{
+    private GameObject cube;
+    public GameObject sphere;
+    public float distanceAboveCube = 2f;
+    void Start()
+    {
+        summary = "This script creates a cube and a red sphere above the cube.";
+        CreateCube();
+        CreateSphere();
+    }
+    void CreateCube()
+    {
+        // Create a cube
+        cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.name = "Cube";
+    }
+    void CreateSphere()
+    {
+        // Create a sphere
+        sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        sphere.name = "RedSphere";
+        // Set the color of the sphere to red
+        Renderer renderer = sphere.GetComponent<Renderer>();
+        renderer.material.color = Color.red;
+        // Position the sphere above the cube
+        sphere.transform.position = cube.transform.position + new Vector3(0, distanceAboveCube, 0);
+    }
+}

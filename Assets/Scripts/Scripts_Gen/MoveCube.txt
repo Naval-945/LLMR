@@ -1,0 +1,15 @@
+using UnityEngine;
+
+public class MoveCube : MonoBehaviour
+{
+    public GameObject cube; // The cube that will be moved
+    public float moveDistance = 1f; // The distance the cube will be moved
+
+    void Start()
+    {
+        string summary = "This script moves the cube to the left.";
+
+        // Move the cube to the left
+        cube.transform.position -= new Vector3(moveDistance, 0, 0);
+    }
+}

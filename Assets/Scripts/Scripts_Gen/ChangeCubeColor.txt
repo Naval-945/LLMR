@@ -1,0 +1,12 @@
+using UnityEngine;
+
+public class ChangeCubeColor : Widgets
+{
+    public GameObject cube; // The cube to be changed color
+
+    void Start()
+    {
+        summary = "This script changes the color of the cube to yellow.";
+        cube.GetComponent<Renderer>().material.color = Color.yellow;
+    }
+}

@@ -1,0 +1,12 @@
+using UnityEngine;
+public class CreateRedCube : Widgets
+{
+    public GameObject redCube;
+    void Start()
+    {
+        summary = "This script creates a red cube in the scene.";
+        redCube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        redCube.name = "RedCube";
+        redCube.GetComponent<Renderer>().material.color = Color.red;
+    }
+}

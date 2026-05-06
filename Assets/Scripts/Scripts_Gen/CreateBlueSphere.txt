@@ -1,0 +1,15 @@
+using UnityEngine;
+public class CreateBlueSphere : Widgets
+{
+    public GameObject sphere;
+    void Start()
+    {
+        summary = "This script creates a blue sphere.";
+        // Create a sphere
+        sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        sphere.name = "BlueSphere";
+        // Change the color of the sphere to blue
+        Renderer sphereRenderer = sphere.GetComponent<Renderer>();
+        sphereRenderer.material.color = Color.blue;
+    }
+}

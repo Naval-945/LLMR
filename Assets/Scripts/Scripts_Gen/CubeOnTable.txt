@@ -1,0 +1,22 @@
+using UnityEngine;
+public class CubeOnTable : Widgets
+{
+    public GameObject cube;
+    public GameObject table;
+    public Vector3 cubeSize = new Vector3(1, 1, 1);
+    public Vector3 tableSize = new Vector3(5, 1, 5);
+    void Start()
+    {
+        summary = "This script creates a cube and places it on a table.";
+        // Create the table
+        table = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        table.transform.localScale = tableSize;
+        table.name = "Table";
+        // Create the cube
+        cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.transform.localScale = cubeSize;
+        cube.name = "Cube";
+        // Place the cube on the table
+        cube.transform.position = table.transform.position + new Vector3(0, (tableSize.y + cubeSize.y) / 2, 0);
+    }
+}

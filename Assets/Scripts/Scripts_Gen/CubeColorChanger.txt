@@ -1,0 +1,14 @@
+using UnityEngine;
+
+public class CubeColorChanger : MonoBehaviour
+{
+    public GameObject cube;
+
+    void Start()
+    {
+        string summary = "This script changes the color of the cube to green.";
+        Debug.Log(summary);
+
+        cube.GetComponent<Renderer>().material.color = Color.green;
+    }
+}

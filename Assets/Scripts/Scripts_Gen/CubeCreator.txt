@@ -1,0 +1,18 @@
+using UnityEngine;
+
+public class CubeCreator : MonoBehaviour
+{
+    public GameObject cube;
+    public Vector3 position = new Vector3(0, 0, 0);
+    public Vector3 scale = new Vector3(1, 1, 1);
+
+    void Start()
+    {
+        string summary = "This script creates a cube in the scene.";
+        Debug.Log(summary);
+
+        cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.transform.position = position;
+        cube.transform.localScale = scale;
+    }
+}
